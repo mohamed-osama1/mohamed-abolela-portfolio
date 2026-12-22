@@ -258,8 +258,33 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   pointer-events: none;
 }
 
-.hero-inner { display: block; }
-.hero-copy { max-width: 780px; }
+.hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.5fr);
+  gap: clamp(26px, 4vw, 52px);
+  align-items: start;
+}
+.hero-copy { max-width: 660px; }
+
+/* portrait card */
+.hero-portrait {
+  position: relative;
+  margin: 4px 0 0;
+  justify-self: end;
+  width: 100%;
+  max-width: 340px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line-strong);
+  background: #04102a;
+  overflow: hidden;
+  box-shadow: 0 34px 70px -34px rgba(3, 8, 20, 0.95), 0 0 70px -34px rgba(77, 141, 255, 0.6);
+}
+.hero-portrait img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 800 / 1000;
+  object-fit: cover;
+}
 
 .hero h1 {
   font-size: clamp(2.6rem, 6.8vw, 4.5rem);
@@ -301,6 +326,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 34px; }
 
 .hero-facts {
+  grid-column: 1 / -1;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 18px 24px;
@@ -869,6 +895,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 @media (max-width: 900px) {
   .hero-inner { grid-template-columns: 1fr; }
+  .hero-portrait { justify-self: start; max-width: 300px; margin-top: 0; }
   .about-grid, .edu-card, .contact-inner { grid-template-columns: 1fr; }
   .project { grid-template-columns: 40px minmax(0, 1fr); gap: 16px; }
   .shots { grid-template-columns: 1fr; }
@@ -876,6 +903,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .job { grid-template-columns: 1fr; gap: 10px; }
   .job-meta { flex-direction: row; align-items: baseline; gap: 12px; }
   .contact-actions { max-width: 420px; }
+}
+
+/* keep the hero side by side on tablets, where there is room for it */
+@media (min-width: 761px) and (max-width: 900px) {
+  .hero-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 0.62fr); gap: 32px; }
+  .hero-portrait { justify-self: end; max-width: 250px; }
+  .hero h1 { font-size: clamp(2.3rem, 6vw, 3.4rem); }
 }
 
 @media (max-width: 720px) {
@@ -895,6 +929,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     font-size: 13.5px;
     font-weight: 600;
   }
+  .hero-portrait { justify-self: center; max-width: 300px; }
   .hero-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; }
   .hero-facts li { font-size: 13px; }
   .about-card dl > div { flex-direction: column; gap: 2px; }
@@ -919,3 +954,4 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .reveal { opacity: 1 !important; transform: none !important; }
   .section, .project, .edu-card, .about-card, .skill-group { break-inside: avoid; }
 }
+
