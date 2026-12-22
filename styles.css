@@ -1347,3 +1347,14 @@ html.crm-viewer-open body { padding-right: var(--crm-sbw, 0px); }
   .crm-viewer__close,
   .crm-viewer__nav { transition: none; }
 }
+
+/* Contact strip breathing room */
+#contact {
+     padding-block: 60px;
+}
+
+@media (max-width: 760px) {
+     #contact {
+            padding-block: 48px;
+     }
+}
