@@ -693,20 +693,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 .contact-row {
   display: grid;
-  grid-template-columns: 150px minmax(0, 1fr) 24px;
+  grid-template-columns: minmax(0, 1fr) 24px;
   align-items: center;
   gap: 20px;
   padding: 22px 26px;
   transition: background 0.22s var(--ease), box-shadow 0.22s var(--ease);
-}
-.contact-label {
-  font-family: var(--mono);
-  font-size: 10.5px;
-  font-weight: 500;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--muted);
-  transition: color 0.22s var(--ease);
 }
 .contact-value {
   font-size: clamp(1rem, 0.45vw + 0.9rem, 1.1rem);
@@ -742,8 +733,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   background: var(--accent-soft);
   box-shadow: inset 2px 0 0 var(--accent);
 }
-.contact-row:hover .contact-label,
-.contact-row:focus-visible .contact-label,
 .contact-row:hover .contact-arrow,
 .contact-row:focus-visible .contact-arrow { color: var(--accent); }
 .contact-row:hover .contact-arrow,
@@ -761,19 +750,18 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 
 @media (max-width: 900px) {
-  .contact-row { grid-template-columns: 120px minmax(0, 1fr) 24px; gap: 16px; padding: 20px 22px; }
+  .contact-row { grid-template-columns: minmax(0, 1fr) 24px; gap: 16px; padding: 20px 22px; }
 }
 
 @media (max-width: 720px) {
   .contact-row {
     grid-template-columns: minmax(0, 1fr) 32px;
     grid-template-areas:
-      "label arrow"
+      "arrow arrow"
       "value value";
     gap: 8px 12px;
     padding: 18px 20px;
   }
-  .contact-label { grid-area: label; align-self: center; }
   .contact-value { grid-area: value; text-align: left; font-size: 0.95rem; }
   .contact-arrow { grid-area: arrow; align-self: center; justify-self: end; }
 }
