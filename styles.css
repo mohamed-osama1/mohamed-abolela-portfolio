@@ -681,28 +681,101 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     radial-gradient(80% 120% at 15% 0%, rgba(77, 141, 255, 0.14), transparent 62%),
     linear-gradient(180deg, var(--bg-2), var(--bg));
 }
+.section-dark .eyebrow { margin-bottom: 22px; }
 
-.contact-inner {
+.contact-block {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, var(--surface-2), var(--surface));
+  overflow: hidden;
+}
+.contact-block > li + li { border-top: 1px solid var(--line); }
+
+.contact-row {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  gap: clamp(28px, 5vw, 60px);
+  grid-template-columns: 150px minmax(0, 1fr) 24px;
   align-items: center;
+  gap: 20px;
+  padding: 22px 26px;
+  transition: background 0.22s var(--ease), box-shadow 0.22s var(--ease);
 }
-.contact-copy h2 {
-  font-size: clamp(1.7rem, 3.4vw, 2.5rem);
-  margin-bottom: 14px;
-}
-.contact-copy p { color: var(--ink-2); max-width: 42ch; margin: 0; font-size: 1.01rem; }
-
-.contact-actions { display: grid; gap: 12px; justify-items: stretch; }
-.contact-note {
-  margin: 6px 0 0;
+.contact-label {
   font-family: var(--mono);
-  font-size: 11.5px;
-  letter-spacing: 0.12em;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--muted);
-  text-align: center;
+  transition: color 0.22s var(--ease);
+}
+.contact-value {
+  font-size: clamp(1rem, 0.45vw + 0.9rem, 1.1rem);
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  color: var(--ink);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.contact-arrow {
+  justify-self: end;
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  font-size: 14px;
+  line-height: 1;
+  color: var(--ink-2);
+  transition: color 0.22s var(--ease), border-color 0.22s var(--ease),
+              background 0.22s var(--ease), transform 0.22s var(--ease);
+}
+.contact-block > li:first-child .contact-row { background: rgba(77, 141, 255, 0.05); }
+.contact-block > li:first-child .contact-arrow {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #04101f;
+}
+
+.contact-row:hover,
+.contact-row:focus-visible {
+  background: var(--accent-soft);
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+.contact-row:hover .contact-label,
+.contact-row:focus-visible .contact-label,
+.contact-row:hover .contact-arrow,
+.contact-row:focus-visible .contact-arrow { color: var(--accent); }
+.contact-row:hover .contact-arrow,
+.contact-row:focus-visible .contact-arrow {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--accent);
+  transform: translateX(2px);
+}
+.contact-block > li:first-child .contact-row:hover .contact-arrow,
+.contact-block > li:first-child .contact-row:focus-visible .contact-arrow {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #04101f;
+}
+
+@media (max-width: 900px) {
+  .contact-row { grid-template-columns: 120px minmax(0, 1fr) 24px; gap: 16px; padding: 20px 22px; }
+}
+
+@media (max-width: 720px) {
+  .contact-row {
+    grid-template-columns: minmax(0, 1fr) 32px;
+    grid-template-areas:
+      "label arrow"
+      "value value";
+    gap: 8px 12px;
+    padding: 18px 20px;
+  }
+  .contact-label { grid-area: label; align-self: center; }
+  .contact-value { grid-area: value; text-align: left; font-size: 0.95rem; }
+  .contact-arrow { grid-area: arrow; align-self: center; justify-self: end; }
 }
 
 /* ---------- footer ---------- */
@@ -739,7 +812,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 @media (max-width: 900px) {
   .hero-inner { grid-template-columns: 1fr; }
-  .about-grid, .edu-card, .contact-inner { grid-template-columns: 1fr; }
+  .about-grid, .edu-card { grid-template-columns: 1fr; }
   .project { grid-template-columns: 40px minmax(0, 1fr); gap: 16px; }
   .shots { grid-template-columns: 1fr; }
   .edu-project { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 20px; }
@@ -842,37 +915,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   color: var(--muted);
 }
 
-/* ---------- contact ---------- */
-
-.section-dark {
-  border-bottom: 0;
-  background:
-    radial-gradient(80% 120% at 15% 0%, rgba(77, 141, 255, 0.14), transparent 62%),
-    linear-gradient(180deg, var(--bg-2), var(--bg));
-}
-
-.contact-inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  gap: clamp(28px, 5vw, 60px);
-  align-items: center;
-}
-.contact-copy h2 {
-  font-size: clamp(1.7rem, 3.4vw, 2.5rem);
-  margin-bottom: 14px;
-}
-.contact-copy p { color: var(--ink-2); max-width: 42ch; margin: 0; font-size: 1.01rem; }
-
-.contact-actions { display: grid; gap: 12px; justify-items: stretch; }
-.contact-note {
-  margin: 6px 0 0;
-  font-family: var(--mono);
-  font-size: 11.5px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted);
-  text-align: center;
-}
 
 /* ---------- footer ---------- */
 
@@ -909,13 +951,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 @media (max-width: 900px) {
   .hero-inner { grid-template-columns: 1fr; }
   .hero-portrait { justify-self: start; max-width: 300px; margin-top: 0; }
-  .about-grid, .edu-card, .contact-inner { grid-template-columns: 1fr; }
+  .about-grid, .edu-card { grid-template-columns: 1fr; }
   .project { grid-template-columns: 40px minmax(0, 1fr); gap: 16px; }
   .shots { grid-template-columns: 1fr; }
   .edu-project { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 20px; }
   .job { grid-template-columns: 1fr; gap: 10px; }
   .job-meta { flex-direction: row; align-items: baseline; gap: 12px; }
-  .contact-actions { max-width: 420px; }
 }
 
 /* keep the hero side by side on tablets, where there is room for it */
@@ -948,7 +989,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .about-card dl > div { flex-direction: column; gap: 2px; }
   .about-card dd { text-align: left; }
   .more-list { flex-direction: column; gap: 8px; }
-  .contact-note { text-align: left; }
 }
 
 @media (max-width: 420px) {
