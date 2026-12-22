@@ -465,7 +465,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   font-weight: 500;
   margin-bottom: 14px;
 }
-.more-list { display: flex; flex-wrap: wrap; gap: 10px 34px; font-size: 14.5px; color: var(--ink-2); }
+.more-list { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 34px; font-size: 14.5px; color: var(--ink-2); }
 .more-list strong { color: var(--ink); font-weight: 600; margin-right: 8px; }
 
 /* ---------- education ---------- */
@@ -480,7 +480,20 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   padding: clamp(24px, 3vw, 34px);
 }
 .edu-main h3 { font-size: 1.25rem; margin-bottom: 6px; }
-.edu-school { color: var(--ink-2); font-size: 15px; margin-bottom: 4px; }
+.edu-school { color: var(--ink-2); font-size: 15px; margin-bottom: 4px; display: flex; align-items: center; gap: 10px; }
+.edu-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  padding: 4px;
+  box-sizing: border-box;
+  background: #fff;
+  border-radius: 10px;
+}
+.edu-logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .edu-dates { font-family: var(--mono); font-size: 12.5px; color: var(--muted); margin: 0; }
 
 .edu-project {
@@ -954,4 +967,3 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .reveal { opacity: 1 !important; transform: none !important; }
   .section, .project, .edu-card, .about-card, .skill-group { break-inside: avoid; }
 }
-
