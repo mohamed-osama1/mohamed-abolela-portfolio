@@ -1358,3 +1358,14 @@ html.crm-viewer-open body { padding-right: var(--crm-sbw, 0px); }
             padding-block: 48px;
      }
 }
+
+/* Match the existing contact selector's specificity */
+#contact.section-dark {
+     padding-block: 60px;
+}
+
+@media (max-width: 760px) {
+     #contact.section-dark {
+            padding-block: 48px;
+     }
+}
