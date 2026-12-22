@@ -976,3 +976,24 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .reveal { opacity: 1 !important; transform: none !important; }
   .section, .project, .edu-card, .about-card, .skill-group { break-inside: avoid; }
 }
+
+/* ---------- compact contact strip ---------- */
+#contact.section-dark {
+  padding: 24px 0;
+}
+#contact > .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+}
+#contact .eyebrow {
+  margin: 0;
+  text-align: left;
+}
+#contact .contact-block {
+  justify-content: flex-end;
+  gap: 12px;
+  margin: 0;
+}
