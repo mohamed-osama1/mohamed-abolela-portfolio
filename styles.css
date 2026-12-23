@@ -113,6 +113,24 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   background-color: var(--bg);
 }
 
+/* Fade scrolling glyphs out below the opaque header instead of cutting
+   through them on a single hard edge. This is hidden at the page top. */
+.site-header::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 96px;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(180deg, var(--bg) 0%, var(--bg) 40%, rgba(7, 11, 18, 0.88) 65%, rgba(7, 11, 18, 0) 100%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: opacity 0.18s var(--ease);
+}
+.site-header.is-stuck::after { opacity: 1; }
+
 .header-inner {
   display: flex;
   align-items: center;
