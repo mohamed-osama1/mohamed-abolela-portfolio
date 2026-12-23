@@ -38,6 +38,37 @@
     });
   }
 
+  // mobile section menu
+  var menuToggle = document.querySelector('.menu-toggle');
+  var sectionNav = document.querySelector('.nav');
+
+  function setMenuOpen(open) {
+    if (!header || !menuToggle) return;
+    header.classList.toggle('is-menu-open', open);
+    document.body.classList.toggle('menu-open', open);
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+
+  if (menuToggle) {
+    menuToggle.addEventListener('click', function () {
+      setMenuOpen(!header.classList.contains('is-menu-open'));
+    });
+  }
+
+  if (sectionNav) {
+    sectionNav.addEventListener('click', function (event) {
+      var link = event.target.closest('a');
+      if (link || event.target === sectionNav) setMenuOpen(false);
+    });
+  }
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && header && header.classList.contains('is-menu-open')) {
+      setMenuOpen(false);
+    }
+  });
+
   // highlight the nav link for the section in view
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
   var sections = navLinks
