@@ -213,3 +213,13 @@
     updateActiveNav();
   }
 })();
+
+
+// iOS Safari can ignore the viewport zoom restriction. Cancel its native pinch gesture on touch devices.
+if (window.matchMedia('(pointer: coarse)').matches) {
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (type) {
+    document.addEventListener(type, function (event) {
+      event.preventDefault();
+    }, { capture: true, passive: false });
+  });
+}
