@@ -44,38 +44,70 @@
   var menuScrollY = 0;
   var menuScrollHeight = 0;
 
-  function setMenuOpen(open) {
+  var menuCloseTimer = null;
+
+  function finishMenuClose(targetHref) {
     if (!header || !menuToggle) return;
-    var wasOpen = header.classList.contains('is-menu-open');
-    if (open === wasOpen) return;
+    document.body.classList.remove('menu-open');
+    document.body.style.top = '';
+    header.classList.remove('is-menu-open', 'is-menu-closing');
+    window.scrollTo(0, menuScrollY);
+    if (targetHref) window.location.hash = targetHref;
+  }
+
+  function setMenuOpen(open, targetHref) {
+    if (!header || !menuToggle) return;
+    var isOpen = header.classList.contains('is-menu-open');
+    var isClosing = header.classList.contains('is-menu-closing');
 
     if (open) {
-      menuScrollY = window.scrollY;
-      menuScrollHeight = document.documentElement.scrollHeight;
-      document.body.style.top = '-' + menuScrollY + 'px';
-      document.body.classList.add('menu-open');
+      if (menuCloseTimer) window.clearTimeout(menuCloseTimer);
+      menuCloseTimer = null;
+      if (!isOpen) {
+        menuScrollY = window.scrollY;
+        menuScrollHeight = document.documentElement.scrollHeight;
+        document.body.style.top = '-' + menuScrollY + 'px';
+        document.body.classList.add('menu-open');
+      }
       header.classList.add('is-menu-open');
-    } else {
-      document.body.classList.remove('menu-open');
-      document.body.style.top = '';
-      header.classList.remove('is-menu-open');
-      window.scrollTo(0, menuScrollY);
+      header.classList.remove('is-menu-closing');
+      menuToggle.setAttribute('aria-expanded', 'true');
+      menuToggle.setAttribute('aria-label', 'Close menu');
+      return;
     }
 
-    menuToggle.setAttribute('aria-expanded', String(open));
-    menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    if (!isOpen || isClosing) return;
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', 'Open menu');
+
+    if (reduceMotion) {
+      finishMenuClose(targetHref);
+      return;
+    }
+
+    header.classList.add('is-menu-closing');
+    menuCloseTimer = window.setTimeout(function () {
+      menuCloseTimer = null;
+      finishMenuClose(targetHref);
+    }, 240);
   }
 
   if (menuToggle) {
     menuToggle.addEventListener('click', function () {
-      setMenuOpen(!header.classList.contains('is-menu-open'));
+      var currentlyExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
+      setMenuOpen(!currentlyExpanded);
     });
   }
 
   if (sectionNav) {
     sectionNav.addEventListener('click', function (event) {
       var link = event.target.closest('a');
-      if (link || event.target === sectionNav) setMenuOpen(false);
+      if (link) {
+        event.preventDefault();
+        setMenuOpen(false, link.getAttribute('href'));
+      } else if (event.target === sectionNav) {
+        setMenuOpen(false);
+      }
     });
   }
 
