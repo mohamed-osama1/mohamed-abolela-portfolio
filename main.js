@@ -41,11 +41,27 @@
   // mobile section menu
   var menuToggle = document.querySelector('.menu-toggle');
   var sectionNav = document.querySelector('.nav');
+  var menuScrollY = 0;
+  var menuScrollHeight = 0;
 
   function setMenuOpen(open) {
     if (!header || !menuToggle) return;
-    header.classList.toggle('is-menu-open', open);
-    document.body.classList.toggle('menu-open', open);
+    var wasOpen = header.classList.contains('is-menu-open');
+    if (open === wasOpen) return;
+
+    if (open) {
+      menuScrollY = window.scrollY;
+      menuScrollHeight = document.documentElement.scrollHeight;
+      document.body.style.top = '-' + menuScrollY + 'px';
+      document.body.classList.add('menu-open');
+      header.classList.add('is-menu-open');
+    } else {
+      document.body.classList.remove('menu-open');
+      document.body.style.top = '';
+      header.classList.remove('is-menu-open');
+      window.scrollTo(0, menuScrollY);
+    }
+
     menuToggle.setAttribute('aria-expanded', String(open));
     menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   }
@@ -90,7 +106,10 @@
   }
 
   function pageIsAtBottom() {
-    return window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+    var locked = document.body.classList.contains('menu-open');
+    var scrollTop = locked ? menuScrollY : window.scrollY;
+    var pageHeight = locked ? menuScrollHeight : document.documentElement.scrollHeight;
+    return scrollTop + window.innerHeight >= pageHeight - 2;
   }
 
   if ('IntersectionObserver' in window && sections.length) {
