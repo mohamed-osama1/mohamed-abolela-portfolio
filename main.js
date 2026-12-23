@@ -45,14 +45,24 @@
   var menuScrollHeight = 0;
 
   var menuCloseTimer = null;
+  var menuCloseTargetHref = null;
 
-  function finishMenuClose(targetHref) {
+  function finishMenuClose() {
     if (!header || !menuToggle) return;
+    var targetHref = menuCloseTargetHref;
+    menuCloseTargetHref = null;
     document.body.classList.remove('menu-open');
     document.body.style.top = '';
     header.classList.remove('is-menu-open', 'is-menu-closing');
-    window.scrollTo(0, menuScrollY);
-    if (targetHref) window.location.hash = targetHref;
+    window.scrollTo({ left: 0, top: menuScrollY, behavior: 'instant' });
+    if (targetHref) {
+      var previousHash = window.location.hash;
+      window.location.hash = targetHref;
+      if (previousHash === targetHref) {
+        var target = document.querySelector(targetHref);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
   }
 
   function setMenuOpen(open, targetHref) {
@@ -63,6 +73,7 @@
     if (open) {
       if (menuCloseTimer) window.clearTimeout(menuCloseTimer);
       menuCloseTimer = null;
+      menuCloseTargetHref = null;
       if (!isOpen) {
         menuScrollY = window.scrollY;
         menuScrollHeight = document.documentElement.scrollHeight;
@@ -76,19 +87,24 @@
       return;
     }
 
-    if (!isOpen || isClosing) return;
+    if (!isOpen) return;
+    if (isClosing) {
+      if (targetHref) menuCloseTargetHref = targetHref;
+      return;
+    }
+    menuCloseTargetHref = targetHref || null;
     menuToggle.setAttribute('aria-expanded', 'false');
     menuToggle.setAttribute('aria-label', 'Open menu');
 
     if (reduceMotion) {
-      finishMenuClose(targetHref);
+      finishMenuClose();
       return;
     }
 
     header.classList.add('is-menu-closing');
     menuCloseTimer = window.setTimeout(function () {
       menuCloseTimer = null;
-      finishMenuClose(targetHref);
+      finishMenuClose();
     }, 240);
   }
 
@@ -96,6 +112,21 @@
     menuToggle.addEventListener('click', function () {
       var currentlyExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
       setMenuOpen(!currentlyExpanded);
+    });
+  }
+
+  // The initials remain a home link. If the menu is visible, close it before
+  // following that link so the overlay cannot stay open over a new URL state.
+  var brandLink = document.querySelector('.brand');
+  if (brandLink) {
+    brandLink.addEventListener('click', function (event) {
+      var menuVisible = header && (
+        header.classList.contains('is-menu-open') ||
+        header.classList.contains('is-menu-closing')
+      );
+      if (!menuVisible) return;
+      event.preventDefault();
+      setMenuOpen(false, brandLink.getAttribute('href'));
     });
   }
 
