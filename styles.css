@@ -95,15 +95,22 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(7, 11, 18, 0.72);
-  backdrop-filter: saturate(160%) blur(14px);
-  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  /* Match the fixed glow at the top of the page, but keep the surface opaque
+     so scrolling text is fully hidden beneath the header. */
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(60% 60% at 22% 0%, rgba(77, 141, 255, 0.16), transparent 70%),
+    radial-gradient(45% 45% at 88% 8%, rgba(53, 224, 192, 0.08), transparent 70%);
+  background-repeat: no-repeat;
+  background-attachment: fixed, fixed;
+  background-position: 0 -20vh, 0 -20vh;
+  background-size: 100vw 70vh, 100vw 70vh;
   border-bottom: 1px solid transparent;
-  transition: border-color 0.3s var(--ease), background 0.3s var(--ease);
+  transition: border-color 0.3s var(--ease);
 }
 .site-header.is-stuck {
   border-bottom-color: var(--line);
-  background: rgba(7, 11, 18, 0.9);
+  background-color: var(--bg);
 }
 
 .header-inner {
@@ -960,7 +967,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     width: 100%;
     /* Opaque while the menu is open: a translucent header shows the page
        text sitting behind the logo and the close button. */
-    background: var(--bg);
+    background-color: var(--bg);
     border-bottom-color: var(--line);
     transition: none;
     backdrop-filter: none;
