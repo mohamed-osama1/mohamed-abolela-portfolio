@@ -1556,3 +1556,11 @@ html.crm-viewer-open body { padding-right: var(--crm-sbw, 0px); }
 @media (max-width: 720px) and (prefers-reduced-motion: reduce) {
   .nav, .nav a, .menu-toggle span { transition: none !important; }
 }
+
+
+/* Keep native panning and scrolling, but do not start browser zoom gestures on touch screens. */
+@media (pointer: coarse) {
+  body {
+    touch-action: pan-x pan-y;
+  }
+}
