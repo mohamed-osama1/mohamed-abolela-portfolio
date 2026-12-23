@@ -121,12 +121,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   top: 100%;
   left: 0;
   right: 0;
-  height: 96px;
+  height: 28px;
   pointer-events: none;
   opacity: 0;
-  background: linear-gradient(180deg, var(--bg) 0%, var(--bg) 40%, rgba(7, 11, 18, 0.88) 65%, rgba(7, 11, 18, 0) 100%);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: linear-gradient(180deg, var(--bg) 0%, rgba(7, 11, 18, 0) 100%);
   transition: opacity 0.18s var(--ease);
 }
 .site-header.is-stuck::after { opacity: 1; }
