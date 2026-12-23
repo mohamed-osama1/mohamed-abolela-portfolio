@@ -43,26 +43,57 @@
   var sections = navLinks
     .map(function (a) { return document.querySelector(a.getAttribute('href')); })
     .filter(Boolean);
+  var contactSection = document.getElementById('contact');
+
+  function setActiveNav(id) {
+    navLinks.forEach(function (a) {
+      a.classList.toggle('is-active', id !== null && a.getAttribute('href') === '#' + id);
+    });
+  }
+
+  function contactIsVisible() {
+    if (!contactSection) return false;
+    var rect = contactSection.getBoundingClientRect();
+    var headerBottom = header ? header.getBoundingClientRect().bottom : 0;
+    return rect.bottom > headerBottom && rect.top < window.innerHeight;
+  }
+
+  function pageIsAtBottom() {
+    return window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+  }
 
   if ('IntersectionObserver' in window && sections.length) {
     var visible = new Map();
 
-    var navObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        visible.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
-      });
+    function updateActiveNav() {
+      if (contactSection && (contactIsVisible() || pageIsAtBottom())) {
+        setActiveNav('contact');
+        return;
+      }
 
       var bestId = null;
       var bestRatio = 0;
       visible.forEach(function (ratio, id) {
         if (ratio > bestRatio) { bestRatio = ratio; bestId = id; }
       });
+      setActiveNav(bestId);
+    }
 
-      navLinks.forEach(function (a) {
-        a.classList.toggle('is-active', bestId !== null && a.getAttribute('href') === '#' + bestId);
+    var navObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        visible.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
       });
+      updateActiveNav();
     }, { rootMargin: '-72px 0px -55% 0px', threshold: [0, 0.15, 0.4, 0.75] });
 
     sections.forEach(function (s) { navObserver.observe(s); });
+    navLinks.forEach(function (a) {
+      if (a.getAttribute('href') === '#contact') {
+        a.addEventListener('click', function () { setActiveNav('contact'); });
+      }
+    });
+    window.addEventListener('scroll', updateActiveNav, { passive: true });
+    window.addEventListener('resize', updateActiveNav);
+    updateActiveNav();
   }
 })();
