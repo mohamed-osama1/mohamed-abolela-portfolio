@@ -358,6 +358,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   font-size: clamp(1.6rem, 3.2vw, 2.35rem);
   letter-spacing: -0.032em;
 }
+#education .section-head { margin-bottom: 16px; }
 
 /* ---------- about ---------- */
 
