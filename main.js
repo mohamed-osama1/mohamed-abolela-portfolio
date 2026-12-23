@@ -77,6 +77,9 @@
       if (!isOpen) {
         menuScrollY = window.scrollY;
         menuScrollHeight = document.documentElement.scrollHeight;
+        // The header leaves the flow once it goes fixed; reserve its height so
+        // the page behind the menu does not shift up when the menu opens.
+        document.body.style.setProperty('--menu-header-h', header.offsetHeight + 'px');
         document.body.style.top = '-' + menuScrollY + 'px';
         document.body.classList.add('menu-open');
       }
